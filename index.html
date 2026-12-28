@@ -964,27 +964,29 @@ function onMontoInput() {
 // ══════════════════════════════════════════════════════
 // RUBROS — agrupa descripciones libres en rubros para el resumen.
 // Se evalúan en orden: gana la primera regla que matchea.
+// Varias reglas pueden compartir el mismo rubro (se suman juntas).
 // ══════════════════════════════════════════════════════
 const RUBROS = [
   ['Ajustes y devoluciones', /\b(dif|gastos agosto)\b|plata que agarre|devolv|devolucion|lo pague en|viene en tarjeta/],
   ['Regalos y cumples',      /\b(regalo|amigo invisible|cumple|festejo|torta|globo|donacion)/],
   ['Mascotas',               /\b(jaya|veterinari|pipeta)/],
   ['Transporte y auto',      /\b(ubers?|sube|nafta|ypf|est|auto|repuestos?|mecanico|rueda|garage|moto|registro)\b|\bestacion/],
-  ['Comer afuera',           /\b(almuerzo|cena|desayuno|merienda|salida|comer afuera|delivery|mc ?donald|cajita feliz|peppers?|le ?ble|qu[oi]t[oi]diano|cotidiano|cafe|havanna|bonafide|tostado|picada|das treffen|punto caramelo|riffel|propina|don luis|cremolati|comida flia|jugo exprimido|galles|sandwich)/],
-  ['Helados, kiosco y snacks', /\b(helad|helao|kiosco|golosina|chocolate|turron|barrita|choco|pochoclo|papas|coca|gatorade)/],
-  ['Panadería',              /\b(medialuna|factura|panaderia|pancito|biscocho|bizcocho|pebete|galletita)|\bpan\b/],
-  ['Carnicería y fiambrería', /\b(polleria|pollo|fiambre|muzza|carniceria|huevos)/],
-  ['Verdulería',             /\b(verd|veeduleria|bananas|frutas?)|\bver\b/],
-  ['Super y almacén',        /\b(super|supermercado|jumbo|coto|carrefour|dia|alm|almacen|chino|dietetica|agua|edulcorante)\b/],
-  ['Cursos y educación',     /\b(curso)/],
-  ['Farmacia y salud',       /\b(farmacia|remedio|medicament|medicacion|antibiotico|montelukast|podologo|ecografia|estudio|analisis|cardiologo|lente|laroche|tarrito|crema|cinta para el tobillo)/],
-  ['Perfumería e higiene',   /\b(pigm|panales|shampoo|desodorante|pasta dental|gel|perfumeria|manteca cacao)/],
-  ['Comida hecha',           /\b(ravioles|pastas?|viandas?|vai das|pre ?pizzas?|pizzas?|empanadas|locro|pasteles|comida)/],
-  ['Belleza',                /\b(unas|alisado|depilacion|pelu|peluqueria|corte pelo|jenny)\b/],
+  ['Comer afuera y gustos',           /\b(almuerzo|cena|desayuno|merienda|salida|comer afuera|delivery|mc ?donald|cajita feliz|peppers?|le ?ble|qu[oi]t[oi]diano|cotidiano|cafe|havanna|bonafide|tostado|picada|das treffen|punto caramelo|riffel|propina|don luis|cremolati|comida flia|jugo exprimido|galles|sandwich)/],
+  ['Comer afuera y gustos', /\b(helad|helao|kiosco|golosina|chocolate|turron|barrita|choco|pochoclo|papas|coca|gatorade)/],
+  ['Super y comida de casa',              /\b(medialuna|factura|panaderia|pancito|biscocho|bizcocho|pebete|galletita)|\bpan\b/],
+  ['Super y comida de casa', /\b(polleria|pollo|fiambre|muzza|carniceria|huevos)/],
+  ['Super y comida de casa',             /\b(verd|veeduleria|bananas|frutas?)|\bver\b/],
+  ['Super y comida de casa',        /\b(super|supermercado|jumbo|coto|carrefour|dia|alm|almacen|chino|dietetica|agua|edulcorante)\b/],
+  ['Jardín y educación',     /\b(curso)/],
+  ['Farmacia y perfumería',       /\b(farmacia|remedio|medicament|medicacion|antibiotico|montelukast|podologo|ecografia|estudio|analisis|cardiologo|lente|laroche|tarrito|crema|cinta para el tobillo)/],
+  ['Farmacia y perfumería',   /\b(pigm|panales|shampoo|desodorante|pasta dental|gel|perfumeria|manteca cacao)/],
+  ['Super y comida de casa',           /\b(ravioles|pastas?|viandas?|vai das|pre ?pizzas?|pizzas?|empanadas|locro|pasteles|comida)/],
+  ['Ropa y belleza',                /\b(unas|alisado|depilacion|pelu|peluqueria|corte pelo|jenny)\b/],
   ['Casa',                   /\b(laverap|lavarap|lavadero|tintoreria|termo|termotanque|fumigador|arreglo|luz|ganga|espejo|banquetas|platos|organizador|cajas|almohada|bombilla|espatula|puff|merceria|libreria|impresiones|mirta|plano)/],
-  ['Ropa y calzado',         /\b(ropa|jean|medias?|pantalon|zapas|zapatos|zapatitos|sandalias|remeras|traje|cheeky)\b/],
-  ['Chicos y jardín',        /\b(jardin|ballet|teatro|foto|fotos|juguete|jugueteria|jueguitos|peluche|stickers|figus|calesita|playland|jump park|sacoa|bluey|monopatin|redecilla)/],
-  ['Entretenimiento y deporte', /\b(cine|entradas?|futbol|basquet|partido|fc|prode|magic|mtg|ensayo|d?i?box|disney|chase|juegos|club)\b/],
+  ['Ropa y belleza',         /\b(ropa|jean|medias?|pantalon|zapas|zapatos|zapatitos|sandalias|remeras|traje|cheeky)\b/],
+  ['Jardín y educación',     /\b(jardin|ballet|matricula)/],
+  ['Entretenimiento y juegos',        /\b(teatro|foto|fotos|juguete|jugueteria|jueguitos|peluche|stickers|figus|calesita|playland|jump park|sacoa|bluey|monopatin|redecilla)/],
+  ['Entretenimiento y juegos', /\b(cine|entradas?|futbol|basquet|partido|fc|prode|magic|mtg|ensayo|d?i?box|disney|chase|juegos|club)\b/],
   ['Sin detalle',            /^(esencial|extra|personal|no especificada)$/],
 ];
 function normalizarDesc(d) {
